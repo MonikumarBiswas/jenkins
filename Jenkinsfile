@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     tools {
-        nodejs 'nodejs-monikumar'
+        nodejs 'node-monikumar'
     }
 
     options {
