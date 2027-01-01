@@ -4,20 +4,20 @@ const globals = require("globals");
 module.exports = [
     js.configs.recommended,
 
+    // Node.js application files
     {
-        files: ["eslint.config.js"],
+        files: [
+            "server.js",
+            "app.js",
+            "math.js",
+            "src/**/*.js"
+        ],
         languageOptions: {
             globals: globals.node
         }
     },
 
-    {
-        files: ["src/**/*.js"],
-        languageOptions: {
-            globals: globals.node
-        }
-    },
-
+    // Jest test files
     {
         files: ["tests/**/*.js"],
         languageOptions: {
