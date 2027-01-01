@@ -1,31 +1,23 @@
-
-const js = require('@eslint/js');
-const globals = require('globals');
+const js = require("@eslint/js");
+const globals = require("globals");
 
 module.exports = [
-    {
-        ignores: [
-            'node_modules/**',
-            'coverage/**',
-            'dist/**',
-            'reports/**'
-        ]
-    },
     js.configs.recommended,
+
     {
-        files: ['**/*.js'],
+        files: ["src/**/*.js"],
         languageOptions: {
-            ecmaVersion: 'latest',
-            sourceType: 'commonjs',
+            globals: globals.node
+        }
+    },
+
+    {
+        files: ["tests/**/*.js"],
+        languageOptions: {
             globals: {
                 ...globals.node,
                 ...globals.jest
             }
-        },
-        rules: {
-            'no-unused-vars': 'warn',
-            'no-undef': 'error',
-            'no-console': 'off'
         }
     }
 ];
