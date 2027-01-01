@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="3" failures="0" errors="0" time="0.499">
+  <testsuite name="Application API" errors="0" failures="0" skipped="0" timestamp="2027-01-01T16:44:17" time="0.391" tests="3">
+    <testcase classname="Application API health endpoint returns UP" name="Application API health endpoint returns UP" time="0.021">
+    </testcase>
+    <testcase classname="Application API add endpoint calculates correctly" name="Application API add endpoint calculates correctly" time="0.005">
+    </testcase>
+    <testcase classname="Application API add endpoint rejects invalid input" name="Application API add endpoint rejects invalid input" time="0.002">
+    </testcase>
+  </testsuite>
+</testsuites>

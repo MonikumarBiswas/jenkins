@@ -5,6 +5,13 @@ module.exports = [
     js.configs.recommended,
 
     {
+        files: ["eslint.config.js"],
+        languageOptions: {
+            globals: globals.node
+        }
+    },
+
+    {
         files: ["src/**/*.js"],
         languageOptions: {
             globals: globals.node
