@@ -1,9 +1,10 @@
+
 pipeline {
 
     agent any
 
     tools {
-      nodejs-monikumar
+        nodejs 'nodejs-monikumar'
     }
 
     options {
@@ -64,11 +65,10 @@ pipeline {
         stage('Deploy') {
 
             when {
-                branch 'master'
+                branch 'main'
             }
 
             steps {
-
                 sh '''
                     set -e
 
@@ -76,9 +76,7 @@ pipeline {
                     RELEASE_DIR="$DEPLOY_ROOT/releases/$BUILD_NUMBER"
 
                     echo "Deploying build $BUILD_NUMBER"
-                    echo "Release directory: $RELEASE_DIR"
 
-                    rm -rf "$RELEASE_DIR"
                     mkdir -p "$RELEASE_DIR"
 
                     ARTIFACT="node-demo-${BUILD_NUMBER}.tar.gz"
@@ -89,34 +87,28 @@ pipeline {
 
                     npm ci --omit=dev
 
-                    if [ -f "$DEPLOY_ROOT/app.pid" ]; then
+                    mkdir -p "$DEPLOY_ROOT"
 
+                    if [ -f "$DEPLOY_ROOT/app.pid" ]; then
                         OLD_PID=$(cat "$DEPLOY_ROOT/app.pid" || true)
 
                         if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
-
-                            echo "Stopping old application: $OLD_PID"
-
                             kill "$OLD_PID" || true
-
                             sleep 2
                         fi
                     fi
 
                     ln -sfn "$RELEASE_DIR" "$DEPLOY_ROOT/current"
 
-                    echo "Starting new application"
-
                     JENKINS_NODE_COOKIE=dontKillMe \
                     APP_VERSION="$BUILD_NUMBER" \
                     PORT=3000 \
-                    nohup node dist/server.js \
+                    nohup node "$DEPLOY_ROOT/current/dist/server.js" \
                     > "$DEPLOY_ROOT/app.log" 2>&1 &
 
                     echo $! > "$DEPLOY_ROOT/app.pid"
 
-                    echo "Application PID:"
-                    cat "$DEPLOY_ROOT/app.pid"
+                    echo "Application started"
                 '''
             }
         }
@@ -124,12 +116,12 @@ pipeline {
         stage('Smoke Test') {
 
             when {
-                branch 'master'
+                branch 'main'
             }
 
             steps {
                 sh '''
-                    sleep 2
+                    sleep 3
                     curl -f http://127.0.0.1:3000/health
                 '''
             }
@@ -137,13 +129,12 @@ pipeline {
     }
 
     post {
-
         success {
             echo 'PIPELINE SUCCESSFUL'
         }
 
         failure {
-            echo 'PIPELINE FAILED - deployment was blocked'
+            echo 'PIPELINE FAILED'
         }
     }
 }
